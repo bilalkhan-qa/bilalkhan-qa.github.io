@@ -1,0 +1,732 @@
+<title>Muhammad Bilal Khan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{
+  colors:{navy:{900:'#0c1530',950:'#070d1c'},accent:{DEFAULT:'#2563eb',soft:'#93c5fd'},cyan:{DEFAULT:'#22d3ee'},violet:{DEFAULT:'#a78bfa'},muted:'#94a3b8',subtle:'#64748b'},
+  fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['JetBrains Mono','ui-monospace','Menlo','monospace']},
+  keyframes:{
+    aurora1:{'0%,100%':{transform:'translate(0,0) scale(1)'},'50%':{transform:'translate(6vw,8vh) scale(1.12)'}},
+    aurora2:{'0%,100%':{transform:'translate(0,0) scale(1)'},'50%':{transform:'translate(-7vw,5vh) scale(1.1)'}},
+    aurora3:{'0%,100%':{transform:'translate(0,0) scale(1)'},'50%':{transform:'translate(5vw,-7vh) scale(1.15)'}},
+    float:{'0%,100%':{transform:'translateY(0)'},'50%':{transform:'translateY(-8px)'}},
+    blink:{'0%,49%':{opacity:'1'},'50%,100%':{opacity:'0'}},
+    pingslow:{'0%':{transform:'scale(1)',opacity:'.7'},'80%,100%':{transform:'scale(2.4)',opacity:'0'}},
+    marquee:{'0%':{transform:'translateX(0)'},'100%':{transform:'translateX(-50%)'}}
+  },
+  animation:{'aurora-1':'aurora1 22s ease-in-out infinite','aurora-2':'aurora2 26s ease-in-out infinite','aurora-3':'aurora3 30s ease-in-out infinite',float:'float 5s ease-in-out infinite',blink:'blink 1s steps(1) infinite','ping-slow':'pingslow 2.2s cubic-bezier(0,0,.2,1) infinite',marquee:'marquee 38s linear infinite'}
+}}};
+</script>
+<style>
+/* Design: dark navy page with drifting aurora blobs, grid and grain; pill nav; blue-to-cyan-to-violet brand gradient; glass cards with mouse spotlight; one hash-routed page per section like the reference. */
+:root{--bg:#0a1224;color-scheme:dark}
+html{background:var(--bg)}
+body{background:var(--bg);color:#e2e8f0;font-family:Inter,system-ui,sans-serif;margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #22d3ee;outline-offset:3px;border-radius:6px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:640px){.gut{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}}
+@media (min-width:1024px){.gut{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+.wrapx{max-width:72rem;margin-inline:auto;width:100%;min-width:0}
+
+.bg-brand-gradient{background-image:linear-gradient(135deg,#2563eb,#22d3ee)}
+.text-gradient{background-image:linear-gradient(90deg,#60a5fa,#22d3ee 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.btn-shine{position:relative;overflow:hidden}
+.btn-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn-shine:hover::after{transform:translateX(120%)}
+.grid-backdrop{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,black 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,black 20%,transparent 75%)}
+.noise{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.mask-fade-x{-webkit-mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent)}
+
+.card{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.07);background:linear-gradient(to bottom,rgba(255,255,255,.045),rgba(255,255,255,.01));border-radius:1rem;transition:transform .3s,border-color .3s;min-width:0}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.14)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.10),transparent 60%)}
+.card:hover::after{opacity:1}
+.chip{display:inline-flex;font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;color:#94a3b8;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.03);border-radius:6px;padding:2px 8px}
+.pillc{display:inline-flex;font:500 14px Inter,sans-serif;color:#e2e8f0;border:1px solid rgba(255,255,255,.1);background:rgba(12,21,48,.8);border-radius:999px;padding:7px 16px;transition:border-color .2s,color .2s}
+.pillc:hover{border-color:rgba(34,211,238,.4);color:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:999px;padding:4px 12px;font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#93c5fd;margin-bottom:16px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#22d3ee;animation:ping 2.2s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,211,238,.6)}80%,100%{box-shadow:0 0 0 8px rgba(34,211,238,0)}}
+.h2{font-weight:600;letter-spacing:-.02em;font-size:clamp(1.9rem,4vw,2.75rem);line-height:1.1;margin:0;text-wrap:balance}
+.lead{color:#94a3b8;font-size:clamp(1rem,1.6vw,1.125rem);line-height:1.7;margin:16px 0 0;max-width:42rem}
+.link{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:#93c5fd;transition:color .2s}
+.link:hover{color:#fff}
+.mono-l{font:500 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
+
+.w{display:inline-block;overflow:hidden;padding-bottom:.12em;vertical-align:bottom}
+.w>span{display:inline-block;animation:wordin .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes wordin{from{opacity:0;filter:blur(10px);transform:translateY(70%)}to{opacity:1;filter:blur(0);transform:none}}
+.rv{opacity:.35;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+#hdr.solid{background:rgba(10,18,36,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.07)}
+.pill a{position:relative;display:block;border-radius:999px;padding:6px 14px;font-size:13px;color:#94a3b8;transition:color .2s,background-color .3s}
+.pill a:hover{color:#fff}
+.pill a.active{color:#fff;background:rgba(255,255,255,.08)}
+.tab{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid transparent;border-radius:12px;padding:12px 16px;text-align:left;font-size:14px;font-weight:500;color:#94a3b8;background:none;cursor:pointer;white-space:nowrap;transition:color .2s,background-color .2s}
+.tab:hover{color:#fff}
+.tab[aria-selected="true"]{color:#fff;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+.tab small{font:400 12px "JetBrains Mono",monospace;color:#64748b}
+.panel-in{animation:pin .45s ease both}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mark{position:absolute;left:9px;top:24px;width:13px;height:13px;border-radius:50%;border:2px solid #22d3ee;background:#0a1224}
+.cp{font:500 12px "JetBrains Mono",monospace;background:rgba(255,255,255,.05);color:#e2e8f0;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 12px;cursor:pointer;transition:border-color .2s}
+.cp:hover{border-color:#22d3ee}
+.wm{font-weight:800;letter-spacing:-.04em;line-height:.8;font-size:clamp(3rem,14vw,11rem);background:linear-gradient(to bottom,rgba(255,255,255,.12),transparent 85%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;white-space:nowrap;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+
+<!-- background -->
+<div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-0 overflow-hidden" style="z-index:0">
+  <div class="absolute -top-[25vh] -left-[15vw] size-[70vw] max-w-[1000px] animate-aurora-1 rounded-full" style="background:radial-gradient(circle,rgba(37,99,235,.28),transparent 62%)"></div>
+  <div class="absolute top-[15vh] -right-[20vw] size-[60vw] max-w-[900px] animate-aurora-2 rounded-full" style="background:radial-gradient(circle,rgba(6,182,212,.16),transparent 62%)"></div>
+  <div class="absolute -bottom-[30vh] left-[20vw] size-[60vw] max-w-[900px] animate-aurora-3 rounded-full" style="background:radial-gradient(circle,rgba(124,58,237,.14),transparent 62%)"></div>
+  <div class="grid-backdrop absolute inset-0"></div>
+  <div class="noise absolute inset-0" style="opacity:.035;mix-blend-mode:overlay"></div>
+</div>
+<div id="bar" aria-hidden="true" class="bg-brand-gradient fixed inset-x-0 top-0 h-[2px] origin-left" style="transform:scaleX(0);z-index:70"></div>
+
+<header id="hdr" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-500" style="padding-top:env(safe-area-inset-top,0px)">
+  <nav aria-label="Main" class="gut wrapx flex h-16 items-center justify-between gap-4 lg:h-[72px]">
+    <a href="#home" class="group flex items-center gap-2.5 font-semibold text-white" aria-label="Muhammad Bilal Khan, home">
+      <span class="bg-brand-gradient flex size-8 items-center justify-center rounded-lg text-[13px] font-bold transition-transform duration-300 group-hover:-rotate-6" style="box-shadow:0 0 20px -4px rgba(34,211,238,.6)">MB</span>
+      <span class="text-[13px] uppercase" style="letter-spacing:.22em">Bilal Khan</span>
+    </a>
+    <ul id="pill" class="pill hidden items-center rounded-full border p-1 lg:flex" style="border-color:rgba(255,255,255,.07);background:rgba(255,255,255,.03)"></ul>
+    <a href="#contact" class="bg-brand-gradient btn-shine hidden h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium text-white lg:inline-flex" style="box-shadow:0 8px 30px -10px rgba(34,211,238,.6)">Contact <span class="ar"></span></a>
+    <button id="mb" type="button" class="relative inline-flex size-10 items-center justify-center rounded-full border lg:hidden" style="border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.03)" aria-expanded="false" aria-controls="mm" aria-label="Open menu">
+      <span class="absolute h-[1.5px] w-4 rounded bg-white" style="transform:translateY(-3.5px)"></span>
+      <span class="absolute h-[1.5px] w-4 rounded bg-white" style="transform:translateY(3.5px)"></span>
+    </button>
+  </nav>
+  <div id="mm" hidden class="gut border-t lg:hidden" style="border-color:rgba(255,255,255,.07);background:rgba(10,18,36,.96)">
+    <ul id="mlist" class="wrapx grid gap-1 py-3"></ul>
+  </div>
+</header>
+
+<main id="app" class="relative" style="z-index:1">
+
+<!-- HOME -->
+<div data-view="home">
+  <section class="relative overflow-hidden pt-28 pb-16 sm:pt-36 lg:min-h-[700px] lg:pt-40">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" style="-webkit-mask-image:linear-gradient(to bottom,black 70%,transparent);mask-image:linear-gradient(to bottom,black 70%,transparent)" aria-hidden="true">
+      <div class="absolute top-[8%] right-[-10%] size-[720px] animate-[spin_24s_linear_infinite] rounded-full opacity-60 lg:right-[2%]" style="background:conic-gradient(from 0deg,rgba(37,99,235,0),rgba(37,99,235,.4),rgba(34,211,238,.32),rgba(167,139,250,.3),rgba(37,99,235,0));-webkit-mask-image:radial-gradient(circle,black 0%,transparent 68%);mask-image:radial-gradient(circle,black 0%,transparent 68%)"></div>
+      <div class="absolute top-[-20%] left-[-10%] size-[600px] animate-aurora-2 rounded-full" style="background:radial-gradient(circle,rgba(37,99,235,.3),transparent 65%)"></div>
+      <canvas id="net" class="absolute inset-0 size-full"></canvas>
+    </div>
+    <div class="gut wrapx relative grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+      <div class="min-w-0">
+        <p class="inline-flex max-w-full items-start gap-2 rounded-3xl border py-1 pr-3 pl-1 text-xs leading-snug text-slate-300" style="border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.03)">
+          <span class="bg-brand-gradient shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-white" style="letter-spacing:.08em">QA</span><span class="py-0.5">Software QA Engineer · Manual &amp; Automation Testing · AI-Assisted QA · Mobile &amp; Web</span></p>
+        <h1 class="mt-7 font-semibold tracking-tight" aria-label="Hi, I'm Muhammad Bilal Khan. I find bugs before users do.">
+          <span class="block text-2xl text-slate-400 sm:text-3xl" data-words="Hi, I'm Muhammad Bilal Khan."></span>
+          <span class="mt-3 block leading-[1.04]" style="font-size:clamp(2.4rem,7vw,5rem)" data-words="I Find Bugs |Before Users Do." data-d="6"></span>
+        </h1>
+        <p class="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">2+ years testing WordPress plugins, forms and payment flows on web and mobile. I have supported 30+ releases and caught site crashes, backward compatibility breaks and payment gateways that failed to start on forms.</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href="#projects" class="bg-brand-gradient btn-shine inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-[15px] font-medium text-white transition-all duration-200 active:scale-[0.98]" style="box-shadow:0 10px 40px -10px rgba(34,211,238,.55)">Explore My Work <span class="ar"></span></a>
+          <a href="#contact" class="inline-flex h-12 items-center justify-center rounded-full border px-7 text-[15px] font-medium text-white transition-all duration-200 hover:bg-white/10 active:scale-[0.98]" style="border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.04)">Let's Connect</a>
+          <a href="https://www.linkedin.com/in/muhammad-bilal-khan-qa" target="_blank" rel="noopener" aria-label="LinkedIn profile" class="flex size-11 items-center justify-center rounded-full border text-muted transition-colors hover:text-white sm:ml-1" style="border-color:rgba(255,255,255,.1)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4V21H3zM9.75 9.75h3.8v1.54h.05c.53-1 1.82-2.04 3.75-2.04 4 0 4.75 2.63 4.75 6.05V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div class="absolute -inset-8 blur-2xl" style="border-radius:2rem;background:radial-gradient(circle at 50% 40%,rgba(34,211,238,.22),transparent 65%)"></div>
+        <div role="img" aria-label="Example Playwright test run in a terminal" class="relative overflow-hidden rounded-2xl border shadow-2xl" style="border-color:rgba(255,255,255,.1);background:rgba(7,13,28,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)">
+          <div class="flex items-center gap-2 border-b px-4 py-3" style="border-color:rgba(255,255,255,.05);background:rgba(255,255,255,.02)">
+            <span class="size-3 rounded-full" style="background:#ff5f57"></span><span class="size-3 rounded-full" style="background:#febc2e"></span><span class="size-3 rounded-full" style="background:#28c840"></span>
+            <span class="ml-3 font-mono text-xs text-subtle">~/qa — example run</span>
+          </div>
+          <div class="min-h-[260px] space-y-2 p-5 font-mono text-[13px] leading-relaxed" id="term">
+            <p class="text-slate-200"><span class="text-cyan">❯ </span>npx playwright test forms.spec.js</p>
+            <p class="pb-1 text-subtle">Running 4 tests using 1 worker</p>
+            <p class="text-slate-300"><span class="text-emerald-400">✓ </span>submits a form successfully</p>
+            <p class="text-slate-300"><span class="text-emerald-400">✓ </span>shows validation errors</p>
+            <p class="text-slate-300"><span class="text-emerald-400">✓ </span>logs in with valid credentials</p>
+            <p class="text-slate-300"><span class="text-emerald-400">✓ </span>rejects invalid credentials</p>
+            <p class="border-t pt-3 font-semibold text-emerald-400" style="border-color:rgba(255,255,255,.05)">4 passed</p>
+            <p class="pt-1 text-slate-200"><span class="text-cyan">❯ </span><span class="inline-block h-4 w-2 translate-y-0.5 animate-blink bg-cyan"></span></p>
+          </div>
+        </div>
+        <div class="absolute -top-5 -right-2 hidden animate-float rounded-full border px-3 py-1.5 font-mono text-xs text-emerald-300 shadow-xl sm:block" style="border-color:rgba(255,255,255,.1);background:rgba(12,21,48,.92)">● all checks passed</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative pb-16 sm:pb-24">
+    <div class="gut wrapx">
+      <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border lg:grid-cols-4" style="border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.07)">
+        <li class="relative px-5 py-8 sm:px-8 sm:py-10" style="background:rgba(7,13,28,.92)"><p class="text-4xl font-bold tracking-tighter sm:text-5xl lg:text-6xl"><span class="text-gradient" data-n="2" data-s="+">2+</span></p><p class="mt-3 text-sm text-muted sm:text-base">Years in QA</p></li>
+        <li class="relative px-5 py-8 sm:px-8 sm:py-10" style="background:rgba(7,13,28,.92)"><p class="text-4xl font-bold tracking-tighter sm:text-5xl lg:text-6xl"><span class="text-gradient" data-n="30" data-s="+">30+</span></p><p class="mt-3 text-sm text-muted sm:text-base">Releases tested</p></li>
+        <li class="relative px-5 py-8 sm:px-8 sm:py-10" style="background:rgba(7,13,28,.92)"><p class="text-4xl font-bold tracking-tighter sm:text-5xl lg:text-6xl"><span class="text-gradient" data-n="100" data-s="+">100+</span></p><p class="mt-3 text-sm text-muted sm:text-base">Test cases per release</p></li>
+        <li class="relative px-5 py-8 sm:px-8 sm:py-10" style="background:rgba(7,13,28,.92)"><p class="text-4xl font-bold tracking-tighter sm:text-5xl lg:text-6xl"><span class="text-gradient" data-n="40" data-s="+">40+</span></p><p class="mt-3 text-sm text-muted sm:text-base">Bugs per sprint (average)</p></li>
+      </ul>
+      <ul class="mt-5 flex flex-wrap items-center gap-2" aria-label="Automation stack">
+        <li class="mono-l mr-1">Automation</li>
+        <li class="pillc">Playwright</li><li class="pillc">JavaScript</li><li class="pillc">Cursor</li><li class="pillc">Google Antigravity</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="border-y py-6" style="border-color:rgba(255,255,255,.06);background:rgba(255,255,255,.015)">
+    <p class="sr-only">Tools and technology I work with: Playwright, JavaScript, Cursor, Google Antigravity, Jira, Chrome DevTools, Bitbucket Pipelines, InstaWP, TasteWP, Stripe, PayPal, Square, reCAPTCHA, hCaptcha, Cloudflare Turnstile, WordPress</p>
+    <div class="group mask-fade-x overflow-hidden" aria-hidden="true"><div id="marq" class="flex w-max animate-marquee"></div></div>
+  </div>
+
+  <section class="py-24 sm:py-32">
+    <div class="gut wrapx">
+      <div class="mb-10 max-w-2xl sm:mb-14"><p class="eyebrow">At a glance</p><h2 class="h2">Quality is checked before release.</h2></div>
+      <div class="grid gap-4 md:grid-cols-6">
+        <div class="card spotlight rv flex flex-col justify-between gap-8 p-7 sm:p-8 md:col-span-4 md:row-span-2">
+          <div class="flex items-center gap-4">
+            <div class="bg-gradient-to-br from-accent via-cyan to-violet size-16 rounded-full p-[2px]"><div class="flex size-full items-center justify-center rounded-full bg-navy-950 text-lg font-semibold text-white">MB</div></div>
+            <div><p class="text-lg font-semibold text-white">Muhammad Bilal Khan</p><p class="text-sm text-muted">Karachi, Pakistan</p></div>
+          </div>
+          <p class="text-xl leading-relaxed text-slate-200 sm:text-2xl sm:leading-relaxed">I test WordPress plugins in Free and Pro versions, with a focus on forms, payments and spam protection. I write the test cases, report the bugs in Jira and check the builds before release.</p>
+          <a class="link" href="#about">Read more about me <span class="ar"></span></a>
+        </div>
+        <div class="card spotlight rv relative p-7 md:col-span-2 md:row-span-2">
+          <p class="mono-l">What I test</p>
+          <ul class="mt-6 space-y-4" id="plat"></ul>
+        </div>
+        <div class="card spotlight rv p-7 sm:p-8 md:col-span-3">
+          <p class="text-lg leading-relaxed text-white">Before each release I check forms, payments and spam protection across browsers, devices, themes and WordPress versions.</p>
+          <p class="mono-l mt-4">Before every release</p>
+        </div>
+        <div class="card spotlight rv p-7 sm:p-8 md:col-span-3">
+          <p class="mono-l flex items-center gap-2"><span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping-slow rounded-full bg-emerald-400 opacity-70"></span><span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span></span>Currently</p>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            <li class="pillc">Building Playwright automation with JavaScript</li>
+            <li class="pillc">Looking for mid-level QA roles</li>
+            <li class="pillc">Pakistan and remote</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-32">
+    <div class="gut wrapx">
+      <div class="mb-10 max-w-2xl sm:mb-14"><p class="eyebrow">How I work</p><h2 class="h2">Experience across the full <span class="text-gradient">testing life cycle</span></h2><p class="lead">Experience in every phase of the Software Testing Life Cycle (STLC), in an Agile team of 25.</p></div>
+      <ol class="flex flex-wrap gap-3">
+    <li class="card spotlight rv flex-1 basis-[11rem] p-5"><p class="font-mono text-xs text-accent-soft">01</p><h3 class="mt-3 text-base font-semibold text-white">Requirement analysis</h3><p class="mt-2 text-sm leading-relaxed text-muted">Read requirements and user stories before testing starts.</p></li>
+    <li class="card spotlight rv flex-1 basis-[11rem] p-5"><p class="font-mono text-xs text-accent-soft">02</p><h3 class="mt-3 text-base font-semibold text-white">Test planning</h3><p class="mt-2 text-sm leading-relaxed text-muted">Decide what to test in each release.</p></li>
+    <li class="card spotlight rv flex-1 basis-[11rem] p-5"><p class="font-mono text-xs text-accent-soft">03</p><h3 class="mt-3 text-base font-semibold text-white">Test case design</h3><p class="mt-2 text-sm leading-relaxed text-muted">Write test cases. 100+ run per release.</p></li>
+    <li class="card spotlight rv flex-1 basis-[11rem] p-5"><p class="font-mono text-xs text-accent-soft">04</p><h3 class="mt-3 text-base font-semibold text-white">Environment setup</h3><p class="mt-2 text-sm leading-relaxed text-muted">Create test sites on InstaWP and TasteWP with the right WordPress and PHP versions.</p></li>
+    <li class="card spotlight rv flex-1 basis-[11rem] p-5"><p class="font-mono text-xs text-accent-soft">05</p><h3 class="mt-3 text-base font-semibold text-white">Test execution</h3><p class="mt-2 text-sm leading-relaxed text-muted">Run Free and Pro builds across browsers and devices.</p></li>
+    <li class="card spotlight rv flex-1 basis-[11rem] p-5"><p class="font-mono text-xs text-accent-soft">06</p><h3 class="mt-3 text-base font-semibold text-white">Defect reporting and retesting</h3><p class="mt-2 text-sm leading-relaxed text-muted">Log bugs in Jira and verify the fixes.</p></li>
+    <li class="card spotlight rv flex-1 basis-[11rem] p-5"><p class="font-mono text-xs text-accent-soft">07</p><h3 class="mt-3 text-base font-semibold text-white">Test closure</h3><p class="mt-2 text-sm leading-relaxed text-muted">Review the results before the release goes out.</p></li>
+    </ol>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-32">
+    <div class="gut wrapx grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div class="lg:sticky lg:top-32 lg:self-start">
+        <p class="eyebrow">Career journey</p>
+        <h2 class="h2">From process work to <span class="text-gradient">plugin QA</span></h2>
+        <p class="lead">Each step added a new layer: quality procedures first, then manual testing, now WordPress plugins, payments and automation.</p>
+        <div class="mt-6"><a class="link" href="#experience">View full experience <span class="ar"></span></a></div>
+      </div>
+      <div class="relative" id="tl">
+        <div class="absolute top-3 bottom-3 left-[15px] w-px" style="background:rgba(255,255,255,.1)"></div>
+        <div id="tlfill" class="absolute top-3 left-[15px] w-px origin-top" style="height:0;background:linear-gradient(to bottom,#2563eb,#22d3ee,#a78bfa);box-shadow:0 0 12px rgba(34,211,238,.8)"></div>
+        <ol class="space-y-6" id="steps"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-32">
+    <div class="gut wrapx">
+      <div class="mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl"><p class="eyebrow">Skills</p><h2 class="h2">Testing depth, payment focus</h2><p class="lead">Manual testing fundamentals, payment and spam protection checks, and growing Playwright automation.</p></div>
+        <a class="link" href="#skills">See all skills <span class="ar"></span></a>
+      </div>
+      <div class="grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-12">
+        <div role="tablist" aria-orientation="vertical" id="tabs" class="flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0"></div>
+        <div id="panel" role="tabpanel" class="relative min-h-[220px] overflow-hidden rounded-2xl border p-6 sm:p-8" style="border-color:rgba(255,255,255,.07);background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.01))"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 sm:py-32">
+    <div class="gut wrapx">
+      <div class="mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl"><p class="eyebrow">Projects</p><h2 class="h2">Featured work</h2></div>
+        <a class="link" href="#projects">All projects <span class="ar"></span></a>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3" id="featured"></div>
+    </div>
+  </section>
+
+  <section class="relative py-24 sm:py-32">
+    <div class="pointer-events-none absolute inset-x-0 top-1/2 h-[500px] -translate-y-1/2" style="background:radial-gradient(ellipse at center,rgba(34,211,238,.07),transparent 65%)"></div>
+    <div class="gut wrapx relative text-center">
+      <p class="eyebrow">Contact</p>
+      <h2 class="h2 mx-auto max-w-3xl">Need a QA engineer who <span class="text-gradient">checks every release?</span></h2>
+      <p class="lead mx-auto">I am open to mid-level Software QA Engineer roles in Pakistan and remote.</p>
+      <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#contact" class="bg-brand-gradient btn-shine inline-flex h-12 items-center gap-2 rounded-full px-7 text-[15px] font-medium text-white" style="box-shadow:0 10px 40px -10px rgba(34,211,238,.55)">Get in touch <span class="ar"></span></a>
+        <a href="#experience" class="inline-flex h-12 items-center rounded-full border px-7 text-[15px] font-medium text-white hover:bg-white/10" style="border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.04)">See my experience</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div data-view="about" hidden>
+  <section class="pt-36 pb-24 lg:pt-44">
+    <div class="gut wrapx">
+      <p class="eyebrow">About</p>
+      <h1 class="h2" style="font-size:clamp(2.4rem,6vw,4.5rem)">From test cases to <span class="text-gradient">release confidence</span></h1>
+      <div class="mt-10 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
+        <div class="space-y-5 text-lg leading-relaxed text-muted">
+          <p>I am a Software QA Engineer at Objects Pakistan. I test WordPress plugins in both Free and Pro versions, covering forms, quizzes, payment gateways and spam protection.</p>
+          <p>The plugins I test are commercial B2B products used by businesses for payments, store sync, forms, email delivery and login security. I have experience in the full Software Testing Life Cycle (STLC), from requirement analysis to test closure, in an Agile team.</p>
+          <p>I write and run test cases from product requirements and user stories, log defects in Jira, and check Free and Pro builds from Bitbucket Pipelines before each release. I work in an Agile team of 25 with developers, designers and product members.</p>
+          <p>I started in QA with part-time manual testing of mobile apps and websites at Rehman Tech, while working at Aisha Steel Mills. I am now building my automation skills with Playwright and JavaScript, and I use Cursor and Google Antigravity to generate Playwright test cases.</p>
+        </div>
+        <div class="grid content-start gap-3" id="facts"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- EXPERIENCE -->
+<div data-view="experience" hidden>
+  <section class="pt-36 pb-24 lg:pt-44">
+    <div class="gut wrapx">
+      <p class="eyebrow">Experience</p>
+      <h1 class="h2" style="font-size:clamp(2.4rem,6vw,4.5rem)">2+ years in <span class="text-gradient">software testing</span></h1>
+      <p class="lead">Manual testing foundations, payment and form testing, and growing ownership of automation.</p>
+      <div class="mt-14 grid gap-6" id="jobs"></div>
+    </div>
+  </section>
+</div>
+
+<!-- SKILLS -->
+<div data-view="skills" hidden>
+  <section class="pt-36 pb-24 lg:pt-44">
+    <div class="gut wrapx">
+      <p class="eyebrow">Skills</p>
+      <h1 class="h2" style="font-size:clamp(2.4rem,6vw,4.5rem)">Testing depth, <span class="text-gradient">payment focus</span></h1>
+      <p class="lead">Everything below is work I do or tools I use in my current role.</p>
+      <div class="mt-14 grid gap-5 sm:grid-cols-2" id="skillgrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- PROJECTS -->
+<div data-view="projects" hidden>
+  <section class="pt-36 pb-24 lg:pt-44">
+    <div class="gut wrapx">
+      <p class="eyebrow">Projects</p>
+      <h1 class="h2" style="font-size:clamp(2.4rem,6vw,4.5rem)">Products I have <span class="text-gradient">tested</span></h1>
+      <p class="lead">WordPress plugins, a donation app and a real-estate platform.</p>
+      <p class="mt-10 max-w-2xl text-base text-slate-300">All plugins below are commercial B2B products used by businesses.</p>
+      <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3" id="allproj"></div>
+    </div>
+  </section>
+</div>
+
+<!-- PROMPTS -->
+<div data-view="prompts" hidden>
+  <section class="pt-36 pb-24 lg:pt-44">
+    <div class="gut wrapx">
+      <p class="eyebrow">QA Prompt Library</p>
+      <h1 class="h2" style="font-size:clamp(2.4rem,6vw,4.5rem)"><span class="text-gradient">AI prompts</span> for QA work</h1>
+      <p class="lead">Reusable AI prompts for QA tasks. Review every output before use.</p>
+      <div class="mt-12 flex flex-col gap-3 sm:flex-row">
+        <input id="pq" type="search" aria-label="Search prompts" placeholder="Search prompts" class="h-12 w-full flex-1 rounded-xl border bg-transparent px-4 text-sm text-white placeholder:text-subtle" style="border-color:rgba(255,255,255,.12)">
+        <select id="pc" aria-label="Filter by category" class="h-12 rounded-xl border px-4 text-sm text-white sm:w-64" style="border-color:rgba(255,255,255,.12);background:#0c1530"></select>
+      </div>
+      <div id="ptags" class="mt-4 flex flex-wrap gap-2"></div>
+      <p id="pcount" class="mono-l mt-6"></p>
+      <div id="plist" class="mt-6 grid gap-5 md:grid-cols-2"></div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div data-view="contact" hidden>
+  <section class="pt-36 pb-24 lg:pt-44">
+    <div class="gut wrapx">
+      <p class="eyebrow">Contact</p>
+      <h1 class="h2" style="font-size:clamp(2.4rem,6vw,4.5rem)">Let's talk about <span class="text-gradient">your next release</span></h1>
+      <p class="lead">I am open to mid-level Software QA Engineer roles in Pakistan and remote.</p>
+      <div class="mt-14 grid gap-5 md:grid-cols-3">
+        <div class="card spotlight p-7"><p class="mono-l">Email</p><p class="mt-4 break-words font-mono text-sm text-white" id="em">mbilalkhan.qa94@gmail.com</p><button class="cp mt-5" type="button" data-copy="mbilalkhan.qa94@gmail.com" data-t="em">Copy</button></div>
+        <div class="card spotlight p-7"><p class="mono-l">Mobile</p><p class="mt-4 font-mono text-sm text-white" id="ph">+923152263143</p><button class="cp mt-5" type="button" data-copy="+923152263143" data-t="ph">Copy</button></div>
+        <div class="card spotlight p-7"><p class="mono-l">LinkedIn</p><p class="mt-4 break-words font-mono text-sm text-white">muhammad-bilal-khan-qa</p><a class="cp mt-5 inline-block" href="https://www.linkedin.com/in/muhammad-bilal-khan-qa" target="_blank" rel="noopener">Open profile</a></div>
+      </div>
+      <p class="mt-8 text-sm text-subtle">Based in Karachi, Pakistan.</p>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="relative overflow-hidden border-t pt-16" style="z-index:1;border-color:rgba(255,255,255,.07)">
+  <div class="gut wrapx">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div class="max-w-sm">
+        <p class="text-[13px] font-semibold uppercase text-white" style="letter-spacing:.22em">Muhammad Bilal Khan</p>
+        <p class="mt-2 text-sm font-medium text-accent-soft">Software QA Engineer · Manual &amp; Automation Testing</p>
+        <p class="mt-4 text-sm leading-relaxed text-subtle">Testing forms, payments and spam protection across browsers, devices, themes and WordPress versions.</p>
+      </div>
+      <div><p class="mono-l">Explore</p><ul class="mt-4 space-y-2 text-sm text-muted"><li><a class="hover:text-white" href="#about">About</a></li><li><a class="hover:text-white" href="#experience">Experience</a></li><li><a class="hover:text-white" href="#skills">Skills</a></li><li><a class="hover:text-white" href="#projects">Projects</a></li><li><a class="hover:text-white" href="#prompts">QA Prompt Library</a></li></ul></div>
+      <div><p class="mono-l">Connect</p><ul class="mt-4 space-y-2 text-sm text-muted"><li><a class="hover:text-white" href="#contact">Contact</a></li><li><a class="hover:text-white" href="https://www.linkedin.com/in/muhammad-bilal-khan-qa" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="mt-12 flex items-center justify-between gap-4 text-xs text-subtle"><span>© 2026 Muhammad Bilal Khan. All rights reserved.</span><button type="button" id="top" class="cp">↑ Back to top</button></div>
+    <div class="wm mt-6 text-center" aria-hidden="true">BILAL KHAN</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var AR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function put(sel){$$(sel||'.ar').forEach(function(n){n.innerHTML=AR})}
+
+/* data */
+var NAV=[['home','Home'],['about','About'],['experience','Experience'],['skills','Skills'],['projects','Projects'],['prompts','QA Prompt Library']];
+var TOOLS=['Playwright','JavaScript','Cursor','Google Antigravity','Jira','Chrome DevTools','Bitbucket Pipelines','InstaWP','TasteWP','Stripe','PayPal','Square','reCAPTCHA','hCaptcha','Cloudflare Turnstile','WordPress'];
+var PLAT=['WordPress plugins (Free and Pro)','Forms and payment flows','Websites','Mobile apps (Android and iOS)','Chrome, Firefox and Edge','Laptop, Mac and tablet'];
+var STEPS=[
+ ['01 · 2018 – 2024','Quality and process work','Worked in an industrial production environment and followed quality checks and standard procedures at Aisha Steel Mills.'],
+ ['02 · Jul – Dec 2024','Manual app and website testing','Part-time QA at Rehman Tech while working at Aisha Steel Mills. Tested the Feeling Blessed donation app and the White Estate platform, with 30+ bugs reported per sprint.'],
+ ['03 · Feb 2025 – Now','WordPress plugin QA','Testing 10 plugins in Free and Pro versions at Objects Pakistan, supporting 30+ releases and writing automated Playwright test cases.']];
+var SK=[
+ ['Manual Testing','Core testing across plugins, websites and mobile apps.',['Test case creation and execution','Functional testing','Regression testing','Integration testing','Compatibility testing','UI/UX testing','Website testing','Mobile app testing']],
+ ['Automation','Playwright with JavaScript for form and login flows.',['Playwright','JavaScript','Form submission tests','Login tests','Automated test cases frameworks']],
+ ['AI-Assisted QA','AI tools for Playwright automation, and testing an AI feature.',['Cursor','Google Antigravity','AI feature testing (CF7 Apps)']],
+ ['QA Process','Experience in every phase of the Software Testing Life Cycle.',['Requirement analysis','Test planning','Test case design','Environment setup','Test execution','Defect reporting and retesting','Test closure','Agile workflow']],
+ ['Payments','Payment gateways and methods inside WordPress forms.',['Stripe','PayPal','Square','Google Pay','Apple Pay','Afterpay','Cash App','ACH Debit','Square Terminal','Square Gift Card']],
+ ['Spam Protection','Checks that forms block spam and still work for real users.',['Google reCAPTCHA v2','Google reCAPTCHA v3','hCaptcha','Cloudflare Turnstile','Honeypot']],
+ ['Bugs and Documentation','Clear reports that developers can act on.',['Jira','Defect logging and verification','Bug reports','Test cases','Documentation testing','Documentation revamp']],
+ ['Tools and Environments','Where and how I test.',['Chrome DevTools','Bitbucket Pipelines','InstaWP','TasteWP','Agile workflow','Chrome','Firefox','Edge','Laptop','Mac','Tablet','Android','iOS']],
+ ['Integrations','SaaS platforms: Stripe, PayPal, Square (payments), InstaWP and TasteWP (test sites), Jira, Bitbucket Pipelines',['Stripe','PayPal','Square','InstaWP','TasteWP','Jira','Bitbucket Pipelines']],
+ ['WordPress Compatibility','Checks across the WordPress ecosystem.',['Themes','WordPress versions','Third-party plugins','Free and Pro versions']]];
+var PROJ=[
+ ['WP Easy Pay','WordPress plugin','Tested Square payment forms in four types: Simple Payment, Donation Payment, Donation Recurring and Subscription Payment, with coupon and captcha implementation. Revamped the plugin documentation: rewrote steps, added updated screenshots and restructured articles.',['Square','Simple Payment','Donation','Recurring','Subscription','Coupons','Captchas','Documentation']],
+ ['Gutena Forms','Free and Pro','Tested all form types and fields, spam protection, and compatibility with themes and other plugins.',['Form types','Spam protection','Theme compatibility','Plugin compatibility']],
+ ['WC Shop Sync','WordPress plugin','Tested WooCommerce and Square sync for products, stock, variations, orders and customers. Also tested sync frequency, the activity log, and Square payments with Apple Pay, Google Pay and Cash App.',['WooCommerce','Square','Product sync','Order sync','Activity log','Cash App']],
+ ['Password Protected','WordPress plugin','Tested password protection for pages, posts and categories, including password and login attempt limits, user role whitelisting, bypass links, captcha (reCAPTCHA, hCaptcha, Turnstile) and shortcode content protection.',['Attempt limits','Role whitelisting','Bypass links','Captcha','Shortcodes']],
+ ['CF7 Apps','WordPress plugin','Tested hCaptcha, Honeypot, Redirection and AI form generation for Contact Form 7. Also tested the Webhook feature.',['hCaptcha','Honeypot','Redirection','AI form generation','Webhook']],
+ ['Post SMTP','WordPress plugin','Tested sending through providers such as Gmail, Microsoft 365, SendGrid, Mailgun and others, the email log with resend, and failure alerts.',['Gmail','Microsoft 365','SendGrid','Mailgun','Email log','Failure alerts']],
+ ['SMTP and Email Logs for WooCommerce','WooCommerce extension','Tested SMTP connections, test emails, resending failed emails, the log inside the order screen, and CSV export.',['SMTP','Test email','Resend','Order screen log','CSV export']],
+ ['AIO Login','WordPress plugin','Tested the custom login URL, login attempt blocking, reCAPTCHA, activity logs, custom login page, two-factor login, social login, temporary login links and IP blocking.',['Custom login URL','Attempt blocking','reCAPTCHA','2FA','Social login','Temporary links','IP blocking']],
+ ['MemberPress Square','MemberPress add-on','Tested one-time and recurring payments, trial periods, refunds and order bumps through Square.',['Square','One-time','Recurring','Trials','Refunds','Order bumps']],
+ ['WP Contact Slider and Add-ons','WordPress plugin','Tested slide-out panels with form shortcodes, multiple sliders, and the add-ons for advanced settings, triggers (time delay and exit intent) and icons.',['Slide-out panel','Shortcodes','Multiple sliders','Triggers','Icons']],
+ ['Feeling Blessed','Rehman Tech','Tested a donation app, including notifications, standard and social login, and donation currencies.',['Mobile app','Notifications','Social login','Currencies']],
+ ['White Estate','Rehman Tech','Tested a real-estate platform for property sales and seasonal rentals in the French Riviera.',['Website','Sales','Seasonal rentals']]];
+var JOBS=[
+ ['Software QA Engineer','Objects Pakistan','February 2025 – Present','Current role',[
+  'Test 10 WordPress plugins in Free and Pro versions, covering all form types, payments and spam protection.',
+  'Experience in all STLC phases: requirement analysis, test planning, test case design, environment setup, execution, defect reporting and retesting, and test closure.',
+  'Run 100+ test cases per release and have supported 30+ releases.',
+  'Report and track bugs in Jira, including site crashes, backward compatibility failures and payment gateways not initializing on forms. Average 40+ bugs per sprint.',
+  'Test integrations with SaaS payment platforms (Stripe, PayPal, Square), including Google Pay, Apple Pay, Afterpay, Cash App, ACH Debit, Square Terminal and Square Gift Card.',
+  'Check compatibility across browsers, devices, WordPress themes, WordPress versions and third-party plugins.',
+  'Test plugins on InstaWP and TasteWP cloud sites: create fresh test sites, choose WordPress and PHP versions, and test plugin combinations.',
+  'Test commercial B2B WordPress plugins (Free and Pro) used by businesses for payments, store sync, forms, email delivery and login security.',
+  'Tested the AI form generation feature in CF7 Apps: checked whether the generated form matched the prompt, and how the AI handled different prompt types, empty or wrong prompts, very long prompts, error messages and repeated identical prompts.',
+  'Write Playwright (JavaScript) automated test cases for form submission and login flows.',
+  'Use Cursor and Google Antigravity to generate Playwright automation test cases, then review and run them.',
+  'Revamped the WP Easy Pay documentation: rewrote steps, added updated screenshots and restructured articles.',
+  'Check Free and Pro builds from Bitbucket Pipelines before release.',
+  'Work with a team of 25 (developers, designers and product members) in Agile.']],
+ ['Manual Application and Website Tester (Part-time)','Rehman Tech Ltd','July 2024 – December 2024','',[
+  'Reported 30+ bugs per sprint through manual testing of key user workflows and module functionality.',
+  'Tested the Feeling Blessed donation app: notifications, standard and social login, and donation currencies.',
+  'Tested White Estate, a real-estate platform for property sales and seasonal rentals in the French Riviera.']],
+ ['Junior Process Operator','Aisha Steel Mills Limited','July 2018 – 2024','',[
+  'Worked in an industrial production environment and followed quality checks and standard procedures.']]];
+var FACTS=[['Role','Software QA Engineer'],['Company','Objects Pakistan'],['Location','Karachi, Pakistan'],['Team','25 people, Agile'],['Education','BCS, Virtual University (in progress)'],['Looking for','Mid-level QA roles']];
+
+/* render */
+$('#pill').innerHTML=NAV.map(function(n){return '<li><a href="#'+n[0]+'" data-nav="'+n[0]+'">'+n[1]+'</a></li>'}).join('');
+$('#mlist').innerHTML=NAV.concat([['contact','Contact']]).map(function(n){return '<li><a class="block rounded-lg px-3 py-3 text-sm text-slate-200 hover:bg-white/5" href="#'+n[0]+'" data-nav="'+n[0]+'">'+n[1]+'</a></li>'}).join('');
+$('#marq').innerHTML=TOOLS.concat(TOOLS).map(function(t){return '<div class="mr-3 shrink-0"><span class="flex items-center gap-3 px-3 font-mono text-sm text-slate-400"><span style="color:rgba(34,211,238,.6)">✦</span>'+t+'</span></div>'}).join('');
+$('#plat').innerHTML=PLAT.map(function(p){return '<li class="flex items-center gap-3 text-[15px] text-slate-200"><span class="flex size-9 shrink-0 items-center justify-center rounded-xl text-accent-soft" style="background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(34,211,238,.1));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)">✓</span>'+p+'</li>'}).join('');
+$('#steps').innerHTML=STEPS.map(function(s){return '<li class="relative pl-12 rv"><span class="mark"></span><div class="card spotlight p-6 sm:p-7"><p class="font-mono text-xs uppercase text-accent-soft" style="letter-spacing:.08em">'+s[0]+'</p><h3 class="mt-3 text-xl font-semibold">'+s[1]+'</h3><p class="mt-2 leading-relaxed text-muted">'+s[2]+'</p></div></li>'}).join('');
+function projCard(p,i){return '<div class="card spotlight rv flex flex-col p-7"><div class="pointer-events-none absolute -top-16 -right-16 size-48" style="background:radial-gradient(circle,rgba(59,130,246,.18),transparent 65%)"></div><div class="relative flex items-center justify-between gap-2"><span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium" style="border-color:rgba(37,99,235,.3);background:rgba(37,99,235,.1);color:#93c5fd">'+esc(p[1])+'</span><span class="font-mono text-xs text-subtle">'+String(i+1).padStart(2,'0')+'</span></div><h3 class="relative mt-5 text-xl font-semibold leading-snug">'+esc(p[0])+'</h3><p class="relative mt-3 text-sm leading-relaxed text-muted">'+esc(p[2])+'</p><div class="relative mt-auto flex flex-wrap gap-1.5 pt-6">'+p[3].map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join('')+'</div></div>'}
+$('#featured').innerHTML=PROJ.slice(0,3).map(projCard).join('');
+$('#allproj').innerHTML=PROJ.map(projCard).join('');
+$('#facts').innerHTML=FACTS.map(function(f){return '<div class="card flex items-center justify-between gap-4 px-5 py-4 text-sm"><span class="text-subtle">'+f[0]+'</span><span class="text-right text-slate-200">'+esc(f[1])+'</span></div>'}).join('');
+$('#jobs').innerHTML=JOBS.map(function(j){return '<div class="card spotlight rv p-7 sm:p-9"><div class="flex flex-wrap items-start justify-between gap-3"><div><h3 class="text-xl font-semibold text-white sm:text-2xl">'+esc(j[0])+'</h3><p class="mt-1 text-accent-soft">'+esc(j[1])+'</p></div><div class="flex flex-wrap items-center gap-2"><span class="font-mono text-xs text-subtle">'+esc(j[2])+'</span>'+(j[3]?'<span class="rounded-full border px-2.5 py-0.5 text-xs" style="border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.1);color:#6ee7b7">'+j[3]+'</span>':'')+'</div></div><ul class="mt-5 space-y-2.5 text-muted">'+j[4].map(function(b){return '<li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-cyan"></span><span>'+esc(b)+'</span></li>'}).join('')+'</ul></div>'}).join('');
+$('#skillgrid').innerHTML=SK.map(function(s,i){return '<div class="card spotlight rv p-7"><div class="flex items-center justify-between"><h3 class="text-lg font-semibold">'+s[0]+'</h3><span class="font-mono text-xs text-subtle">'+String(s[2].length).padStart(2,'0')+'</span></div><p class="mt-1 text-sm text-muted">'+s[1]+'</p><div class="mt-5 flex flex-wrap gap-2">'+s[2].map(function(t){return '<span class="pillc" style="padding:5px 12px;font-size:13px">'+esc(t)+'</span>'}).join('')+'</div></div>'}).join('');
+
+/* skill tabs */
+var cur=0;
+function tabs(){
+  $('#tabs').innerHTML=SK.map(function(s,i){return '<button class="tab" role="tab" type="button" data-i="'+i+'" aria-selected="'+(i===cur)+'"><span>'+s[0]+'</span><small class="hidden lg:inline">'+String(s[2].length).padStart(2,'0')+'</small></button>'}).join('');
+  var s=SK[cur];
+  $('#panel').innerHTML='<div class="pointer-events-none absolute -top-24 -right-24 size-64" style="background:radial-gradient(circle,rgba(34,211,238,.18),transparent 65%)"></div><div class="relative panel-in"><h3 class="text-xl font-semibold">'+s[0]+'</h3><p class="mt-1 text-sm text-muted">'+s[1]+'</p><ul class="mt-6 flex flex-wrap gap-2.5">'+s[2].map(function(t){return '<li class="pillc">'+esc(t)+'</li>'}).join('')+'</ul></div>';
+}
+tabs();
+$('#tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;cur=+b.dataset.i;tabs()});
+
+/* hero words */
+$$('[data-words]').forEach(function(el){
+  var parts=el.dataset.words.split('|'),i=+(el.dataset.d||0),h='';
+  parts.forEach(function(seg,k){seg.trim().split(/\s+/).forEach(function(w){
+    h+='<span class="w"><span class="'+(k?'text-gradient':'')+'" style="animation-delay:'+(i*70)+'ms">'+esc(w)+'</span></span> ';i++})});
+  el.innerHTML=h;
+});
+put();
+
+/* router */
+var VIEWS=['home','about','experience','skills','projects','prompts','contact'];
+function route(){
+  var h=(location.hash||'').slice(1);if(VIEWS.indexOf(h)<0)h='home';
+  $$('[data-view]').forEach(function(v){v.hidden=v.dataset.view!==h});
+  $$('[data-nav]').forEach(function(a){a.classList.toggle('active',a.dataset.nav===h)});
+  $('#mm').hidden=true;$('#mb').setAttribute('aria-expanded','false');
+  scrollTo(0,0);watch();onScroll();
+}
+addEventListener('hashchange',route);
+$('#mb').addEventListener('click',function(){var m=$('#mm');m.hidden=!m.hidden;this.setAttribute('aria-expanded',String(!m.hidden))});
+$('#top').addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+
+/* reveal + counters */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+var done=new WeakSet();
+var co=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting||done.has(e.target))return;done.add(e.target);
+  var n=+e.target.dataset.n,s=e.target.dataset.s||'';if(reduce)return;
+  var t0=performance.now();(function step(t){var p=Math.min((t-t0)/1300,1);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(p<1?'':s);if(p<1)requestAnimationFrame(step)})(t0);
+})},{threshold:.6});
+function watch(){$$('.rv:not(.in)').forEach(function(n){io.observe(n)});$$('[data-n]').forEach(function(n){co.observe(n)})}
+
+/* scroll state */
+var hdr=$('#hdr'),bar=$('#bar'),fill=$('#tlfill'),tl=$('#tl');
+function onScroll(){
+  var y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  hdr.classList.toggle('solid',y>20);
+  bar.style.transform='scaleX('+(max>0?Math.min(y/max,1):0)+')';
+  if(tl&&tl.offsetParent){var r=tl.getBoundingClientRect(),f=Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height));fill.style.height='calc((100% - 24px) * '+f+')'}
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+
+/* card spotlight */
+document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.spotlight');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+
+/* copy buttons */
+$$('.cp[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+  var txt=b.dataset.copy,el=document.getElementById(b.dataset.t);
+  function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}
+  try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied'},sel)}catch(x){sel()}
+  setTimeout(function(){b.textContent='Copy'},1600)})});
+
+/* hero particle network */
+(function(){
+  var cv=$('#net');if(!cv)return;var c=cv.getContext('2d'),w=0,h=0,pts=[],mx=-999,my=-999,raf=0;
+  function size(){var r=cv.getBoundingClientRect();if(!r.width)return;var d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0);
+    var n=Math.round(Math.min(80,w*h/15000));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+  function draw(){
+    c.clearRect(0,0,w,h);
+    for(var i=0;i<pts.length;i++){var p=pts[i];if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
+      c.fillStyle='rgba(147,197,253,.7)';c.beginPath();c.arc(p.x,p.y,1.4,0,6.283);c.fill();
+      for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<16900){c.strokeStyle='rgba(96,165,250,'+(.28*(1-d/16900))+')';c.lineWidth=1;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.stroke()}}
+      var ex=p.x-mx,ey=p.y-my,ed=ex*ex+ey*ey;if(ed<22500){c.strokeStyle='rgba(34,211,238,'+(.5*(1-ed/22500))+')';c.beginPath();c.moveTo(p.x,p.y);c.lineTo(mx,my);c.stroke()}}
+    if(!reduce)raf=requestAnimationFrame(draw)
+  }
+  function start(){cancelAnimationFrame(raf);size();draw()}
+  cv.parentNode.parentNode.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
+  new IntersectionObserver(function(es){if(es[0].isIntersecting)start();else cancelAnimationFrame(raf)}).observe(cv);
+  addEventListener('resize',function(){if(cv.offsetParent)start()});
+})();
+
+/* QA prompt library (original prompts) */
+var PR=[
+{c:'Requirement Analysis',t:'Find gaps and unclear points in a requirement',d:'Review a requirement before testing starts and list what is missing.',g:['#requirements','#review'],p:`You are a senior QA engineer reviewing a requirement before testing starts.
+
+REQUIREMENT: {{paste the requirement, user story or spec}}
+PRODUCT CONTEXT: {{what the product does and who uses it}}
+
+Find and list:
+1. Unclear or ambiguous words (for example "fast", "easy", "should")
+2. Missing details: inputs, limits, error cases, permissions, roles
+3. Conflicts with other parts of the requirement
+4. Things that cannot be tested as written
+
+For each point give: the quote, why it is a problem, and a question I can ask the product owner.
+Do not guess answers. Output a table: ID, quote, issue, question, risk (high, medium or low).`},
+{c:'Requirement Analysis',t:'Turn a user story into acceptance criteria and test scenarios',d:'Get clear acceptance criteria and a first set of scenarios from a story.',g:['#user story','#agile'],p:`You are a QA engineer working in an Agile team.
+Turn the user story below into acceptance criteria and test scenarios.
+
+USER STORY: {{As a ..., I want ..., so that ...}}
+EXTRA NOTES: {{rules, limits, designs, or "none"}}
+
+Output:
+1. Acceptance criteria in Given / When / Then format
+2. Test scenarios grouped as positive, negative and edge cases
+3. Open questions where the story is unclear
+
+Use only the information above. Mark any assumption clearly with "ASSUMPTION".`},
+{c:'UI/UX Testing',t:'Create a UI checklist for a settings page',d:'Cover labels, states, layout, saving and messages on a settings screen.',g:['#ui','#checklist'],p:`You are a QA engineer testing the user interface of a settings page.
+
+PAGE: {{page name and what the settings control}}
+ELEMENTS: {{toggles, fields, dropdowns, buttons, tabs, notices}}
+PLATFORM: {{for example WordPress admin, web app, mobile app}}
+
+Create a UI test checklist that covers:
+- Labels, help text and spelling
+- Layout and alignment on desktop, tablet and mobile widths
+- Default values and saved values after reload
+- Enabled, disabled, hover, focus and error states
+- Keyboard use and tab order
+- Success and error messages after saving
+
+Output a checklist grouped by area. Each line says what to check and the expected result.`},
+{c:'UI/UX Testing',t:'Review a form for usability and accessibility',d:'List the usability and accessibility checks to run on a form.',g:['#usability','#accessibility'],p:`You are a QA engineer reviewing a form for usability and accessibility.
+
+FORM: {{describe the form, its fields and its purpose}}
+AUDIENCE: {{who fills it in and on which devices}}
+
+Review these areas:
+- Field labels, placeholders and instructions
+- Required fields and how errors are shown
+- Keyboard-only use and focus order
+- Screen reader names for fields and buttons
+- Colour contrast and text size
+- Mobile use: tap targets, keyboard type, zoom
+
+Output a table: area, what to check, how to check it, what a pass looks like.
+Do not claim a problem exists. These are checks to run.`},
+{c:'Test Case Generation',t:'Generate test cases from a requirement',d:'Turn a requirement into a clear test case table.',g:['#test design','#manual'],p:`You are a senior QA engineer.
+Write test cases for the requirement below.
+
+REQUIREMENT: {{paste the requirement or user story}}
+ENVIRONMENT: {{browser, device, app version}}
+
+Include positive, negative, boundary and error cases.
+Use only the information above. If something is missing, list it under QUESTIONS and do not guess.
+
+Output a table with: ID, title, preconditions, steps, expected result, priority.`},
+{c:'Test Case Generation',t:'Create boundary and negative test cases for a field',d:'Test one input field with limits, bad data and unusual input.',g:['#boundary','#negative'],p:`You are a QA engineer testing one input field.
+
+FIELD: {{name, type and purpose}}
+RULES: {{min and max length, allowed characters, format, required or optional}}
+
+Create test cases for:
+- Boundary values: just below, at and just above each limit
+- Invalid formats and wrong data types
+- Empty, spaces only and very long input
+- Special characters, emoji and pasted text
+- Copy and paste, autofill and repeated submit
+
+Output a table: ID, input value, expected result. If a rule is missing, list it under QUESTIONS.`},
+{c:'Playwright',t:'Write a Playwright test from manual steps',d:'Turn a manual test case into a clean Playwright test in JavaScript.',g:['#playwright','#javascript'],p:`You are an expert in Playwright with JavaScript.
+Turn the manual test case below into an automated test.
+
+MANUAL STEPS: {{numbered steps with expected results}}
+APP CONTEXT: {{base URL, field names, test data rules}}
+
+Requirements:
+- Use @playwright/test in JavaScript.
+- Prefer getByRole, getByLabel and getByText locators.
+- Use web-first assertions such as expect(locator).toBeVisible(). No fixed waits.
+- Keep test data in one object at the top.
+- Use clear test titles.
+- If a selector or URL is missing, use a clear placeholder and list it at the end.
+
+Output the test file and a short note on how each step maps to the code.`},
+{c:'Playwright',t:'Make fragile Playwright locators more stable',d:'Review a test and replace locators that break easily.',g:['#playwright','#locators'],p:`You are an expert in Playwright with JavaScript.
+Review the test below and make its locators more stable.
+
+TEST CODE: {{paste the test}}
+PAGE HTML (optional): {{paste the relevant HTML}}
+
+For each fragile locator (long CSS, XPath, nth-child, text that changes):
+1. Say why it can break
+2. Give a better locator using getByRole, getByLabel, getByTestId or getByText
+3. Say if a data-testid attribute should be requested from the developers
+
+Do not change what the test checks. Output the updated code and a short list of changes.`},
+{c:'Manual Testing',t:'Plan an exploratory testing session',d:'Create a short session charter with areas, ideas and a notes template.',g:['#exploratory','#manual'],p:`You are a QA engineer planning an exploratory testing session.
+
+FEATURE: {{feature or area}}
+TIME: {{for example 60 minutes}}
+KNOWN RISKS: {{recent changes, past bugs, complex areas}}
+
+Create a session charter with:
+1. Mission (one sentence)
+2. Areas to explore, ordered by risk
+3. Ideas to try in each area (data, user roles, devices, interruptions)
+4. What to note while testing
+5. A simple notes template for bugs, questions and ideas
+
+Keep it short enough to fit on one page.`},
+{c:'Manual Testing',t:'Turn rough notes into a clear bug report',d:'Write a bug report that a developer can reproduce on the first try.',g:['#bug report','#jira'],p:`You are a QA engineer writing a bug report.
+Turn my rough notes into a clear report.
+
+NOTES: {{paste what you saw, in any order}}
+ENVIRONMENT: {{app version, browser, device, other relevant settings}}
+
+Output:
+1. Title (one line: what breaks and where)
+2. Environment
+3. Steps to reproduce (numbered)
+4. Actual result
+5. Expected result
+6. Severity and priority, with one line of reason
+7. Attachments to add (screenshot, video, console errors)
+8. QUESTIONS for me if any detail is missing
+
+Do not invent steps or results.`},
+{c:'Automation Testing',t:'Convert manual test cases into automation candidates',d:'Decide which manual test cases to automate first, and why.',g:['#automation','#strategy'],p:`You are a QA engineer helping me choose what to automate first.
+
+MANUAL TEST CASES: {{paste the test cases}}
+APP CONTEXT: {{type of app, how often it changes, test data needs}}
+
+For each test case, decide: automate now, automate later, or keep manual. Judge by:
+- How often it runs (smoke, regression)
+- How stable the feature is
+- How easy it is to automate
+- Business risk if it fails
+- Need for human judgement (look and feel, usability)
+
+Output a table: ID, decision, reason, effort (low, medium or high). Then list the top 5 to automate first and why.`}
+];
+
+var pq='',pc='All',pt='';
+function pcard(p,i){return '<div class="card spotlight flex flex-col p-7"><span class="inline-flex w-fit items-center rounded-full border px-2.5 py-0.5 text-xs font-medium" style="border-color:rgba(37,99,235,.3);background:rgba(37,99,235,.1);color:#93c5fd">'+esc(p.c)+'</span><h3 class="mt-4 text-lg font-semibold leading-snug">'+esc(p.t)+'</h3><p class="mt-2 text-sm leading-relaxed text-muted">'+esc(p.d)+'</p><div class="mt-4 flex flex-wrap gap-1.5">'+p.g.map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join('')+'</div><pre hidden class="mt-4 max-h-80 overflow-auto whitespace-pre-wrap rounded-xl border p-4 font-mono text-xs leading-relaxed text-slate-300" style="border-color:rgba(255,255,255,.08);background:rgba(7,13,28,.7)">'+esc(p.p)+'</pre><div class="mt-auto flex flex-wrap gap-2 pt-6"><button type="button" class="cp" data-act="copy" data-i="'+i+'">Copy Prompt</button><button type="button" class="cp" data-act="view">View Details</button></div></div>'}
+function prender(){
+  var q=pq.toLowerCase(),out=[];
+  PR.forEach(function(p,i){
+    var hay=(p.t+' '+p.d+' '+p.c+' '+p.g.join(' ')).toLowerCase();
+    if((pc==='All'||p.c===pc)&&(!pt||p.g.indexOf(pt)>-1)&&(!q||hay.indexOf(q)>-1))out.push(pcard(p,i))});
+  $('#plist').innerHTML=out.length?out.join(''):'<p class="text-muted">No prompts match your search.</p>';
+  $('#pcount').textContent=out.length+' of '+PR.length+' prompts';
+  $$('#ptags .pillc').forEach(function(b){b.style.borderColor=b.dataset.t===pt?'rgba(34,211,238,.6)':'';});
+}
+(function(){
+  var cats=['All'],tags=[];PR.forEach(function(p){if(cats.indexOf(p.c)<0)cats.push(p.c);p.g.forEach(function(t){if(tags.indexOf(t)<0)tags.push(t)})});
+  $('#pc').innerHTML=cats.map(function(c){return '<option value="'+esc(c)+'">'+(c==='All'?'All categories ('+(cats.length-1)+')':esc(c))+'</option>'}).join('');
+  $('#ptags').innerHTML=tags.map(function(t){return '<button type="button" class="pillc" style="padding:3px 12px;font-size:12px" data-t="'+t+'">'+t+'</button>'}).join('');
+  $('#pq').addEventListener('input',function(){pq=this.value;prender()});
+  $('#pc').addEventListener('change',function(){pc=this.value;prender()});
+  $('#ptags').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pt=pt===b.dataset.t?'':b.dataset.t;prender()});
+  $('#plist').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var card=b.closest('.card'),pre=$('pre',card);
+    if(b.dataset.act==='view'){pre.hidden=!pre.hidden;b.textContent=pre.hidden?'View Details':'Hide Details';return}
+    if(b.dataset.act==='copy'){
+      var txt=PR[+b.dataset.i].p;
+      function sel(){pre.hidden=false;var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}
+      try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied'},sel)}catch(x){sel()}
+      setTimeout(function(){b.textContent='Copy Prompt'},1600)}
+  });
+  prender();
+})();
+
+route();
+})();
+</script>
